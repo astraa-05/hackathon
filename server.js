@@ -152,12 +152,13 @@ app.get('*', (req, res) => {
 });
 
 /* ─── Start ─────────────────────────────────────────────────── */
-app.listen(PORT, () => {
+const HOST = '0.0.0.0';
+app.listen(PORT, HOST, () => {
   console.log('\n╔══════════════════════════════════════════════╗');
   console.log('║   ClearPath AI — Mission Control Backend      ║');
   console.log('╠══════════════════════════════════════════════╣');
-  console.log(`║  Dashboard  →  http://localhost:${PORT}          ║`);
-  console.log(`║  Health     →  http://localhost:${PORT}/api/health║`);
+  console.log(`║  Dashboard  →  http://${HOST}:${PORT}          ║`);
+  console.log(`║  Health     →  http://${HOST}:${PORT}/api/health║`);
   console.log('║  SIH 2026  |  Team Omnitrix  |  Odisha        ║');
   console.log('╚══════════════════════════════════════════════╝\n');
 });
