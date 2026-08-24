@@ -944,5 +944,78 @@
     });
   })();
   </script>
+
+  <!-- Automated Demo Listener (for python run_demo.py / url triggers) -->
+  <script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('demo') === 'auto' || params.get('autoplay') === '1') {
+      window.addEventListener('load', () => {
+        setTimeout(async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms));
+          const $ = id => document.getElementById(id);
+
+          console.log('%c🚑 ClearPath AI — Auto Demo Started via Python Runner%c', 'background:#00ff88;color:#002210;font-weight:bold;padding:4px 8px;border-radius:3px;', '');
+
+          // Step 1: Standby & Grid
+          if ($('btn-reset')) $('btn-reset').click();
+          await wait(4000);
+
+          // Step 2: Locate Me
+          if ($('btn-locate-me')) $('btn-locate-me').click();
+          await wait(4000);
+
+          // Step 3: Select Unit A101
+          const btnA101 = document.querySelector('.track-btn[data-track="A101"]');
+          if (btnA101) btnA101.click();
+          await wait(3500);
+
+          // Step 4: Start Emergency Green Corridor
+          if ($('btn-start')) $('btn-start').click();
+          await wait(5000);
+
+          // Step 5: Report Hazard
+          if ($('hazard-report-btn')) $('hazard-report-btn').click();
+          await wait(4500);
+
+          // Step 6: Road Block Junction Failure
+          if ($('btn-roadblock')) $('btn-roadblock').click();
+          await wait(4500);
+
+          // Step 7: Manual Override
+          if ($('btn-override')) $('btn-override').click();
+          await wait(4500);
+
+          // Step 8: Unit A102 & AI Reroute
+          if (window.SimulationController) {
+            window.SimulationController.selectTrack('A102');
+            window.SimulationController.applyState('A102_PEAK_HOUR');
+            await wait(2500);
+            window.SimulationController.applyState('A102_REROUTE');
+          }
+          await wait(4500);
+
+          // Step 9: Custom Route Planner
+          const quickA101 = $('quick-from-a101');
+          const quickAiims = $('quick-to-aiims');
+          const btnPlan = $('btn-plan-route');
+          if (quickA101 && quickAiims && btnPlan) {
+            quickA101.click();
+            quickAiims.click();
+            await wait(300);
+            btnPlan.click();
+          }
+          await wait(4500);
+
+          // Step 10: Arrived AIIMS
+          if (window.SimulationController) {
+            window.SimulationController.applyState('A101_ARRIVED');
+          }
+          console.log('%c✅ Auto Demo Finished Successfully!%c', 'background:#00ff88;color:#002210;font-weight:bold;padding:4px 8px;border-radius:3px;', '');
+        }, 1500);
+      });
+    }
+  })();
+  </script>
 </body>
 </html>

@@ -562,6 +562,28 @@
     ambAnimFrame = null;
   }
 
+  /* ─── Programmatic Controller Export ─────────────────────── */
+  window.SimulationController = {
+    applyState,
+    startEmergency,
+    togglePause,
+    resetToStandby,
+    simulateRoadBlock,
+    doManualOverride,
+    toggleTheme,
+    reportHazard,
+    locateUserDevice,
+    selectTrack: (trackId) => {
+      const btn = document.querySelector(`.track-btn[data-track="${trackId}"]`);
+      if (btn) btn.click();
+    },
+    getCurrentState: () => currentStateId,
+    getStateData: (id) => window.STATES[id || currentStateId],
+    getDom: () => dom,
+    getMapRenderer: () => mapRenderer,
+    clearTimers,
+  };
+
   /* ─── Boot ───────────────────────────────────────────────── */
   document.addEventListener('DOMContentLoaded', init);
 })();
